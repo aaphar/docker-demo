@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: lesson13-mysql
+    environment:
+      MYSQL_DATABASE: lesson13
+      MYSQL_USER: lessonuser
+      MYSQL_PASSWORD: lessonpass
+      MYSQL_ROOT_PASSWORD: rootpass
+#    ports:
+#      - "3306:3306"   # optional, only if you want to connect from host
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    build: .          # uses your Dockerfile
+    container_name: lesson13-app
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/lesson13
+      SPRING_DATASOURCE_USERNAME: lessonuser
+      SPRING_DATASOURCE_PASSWORD: lessonpass
+      # optionally: SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:
